@@ -75,6 +75,7 @@ public class AdminCheckAspect {
 
         if(idx > -1) { // parameter exist
             Params params = (Params) args[idx];
+            params.setIsClusterToken(false);
             if (params.getUserAuthId().equals(Constants.EMPTY_STRING)) {
                 params.setUserAuthId(userAuthId);
             }

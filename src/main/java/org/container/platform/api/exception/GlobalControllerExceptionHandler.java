@@ -5,8 +5,10 @@ import org.container.platform.api.common.Constants;
 import org.container.platform.api.common.model.CommonStatusCode;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
+import org.springframework.web.bind.WebDataBinder;
 import org.springframework.web.bind.annotation.ControllerAdvice;
 import org.springframework.web.bind.annotation.ExceptionHandler;
+import org.springframework.web.bind.annotation.InitBinder;
 import org.springframework.web.bind.annotation.ResponseBody;
 import org.springframework.web.client.HttpClientErrorException;
 
@@ -21,6 +23,11 @@ import org.springframework.web.client.HttpClientErrorException;
 public class GlobalControllerExceptionHandler {
 
     private static final Logger LOGGER = LoggerFactory.getLogger(GlobalControllerExceptionHandler.class);
+
+    @InitBinder("params")
+    public void initParamsBinder(WebDataBinder binder) {
+        binder.setDisallowedFields("isClusterToken");
+    }
 
     @ExceptionHandler({HttpClientErrorException.class})
     @ResponseBody

@@ -87,6 +87,7 @@ public class Params {
     public Object annotations = null;
 
     // rest send type
+    @JsonProperty(access = JsonProperty.Access.READ_ONLY)
     public Boolean isClusterToken = false;
     public Boolean allowTraffic = false;
 

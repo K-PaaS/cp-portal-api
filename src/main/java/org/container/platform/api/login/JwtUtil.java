@@ -53,6 +53,9 @@ public class JwtUtil {
 
     @Value("${jwt.secret}")
     public void setSecret(String secretVal) {
+        if (!StringUtils.hasText(secretVal)) {
+            throw new IllegalArgumentException("JWT_SECRET is required");
+        }
         this.secret = secretVal.getBytes();
     }
 
